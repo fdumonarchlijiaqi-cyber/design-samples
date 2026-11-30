@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛事中心 · 体育门户 UI 样本</title>
+<style>
+  :root{ --font:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; --radius:16px; --tabnum:tabular-nums; }
+  html[data-theme="obsidian"]{
+    --bg:#0b0d10; --surface:#131619; --surface-2:#1a1e22; --line:#252a30;
+    --text:#f2f4f6; --muted:#8d959d; --accent:#c8ff3d; --accent-ink:#101400;
+    --live:#ff4d4d; --shadow:0 12px 32px rgba(0,0,0,.45); --win-bg:rgba(200,255,61,.18); --win-ink:#c8ff3d; --lose-bg:rgba(255,77,77,.16); --lose-ink:#ff6b6b; --live-bg:rgba(255,77,77,.16); --hover:rgba(200,255,61,.05);
+  }
+  html[data-theme="paper"]{
+    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef1f4; --line:#e0e5ea;
+    --text:#12171c; --muted:#65707b; --accent:#0a6cff; --accent-ink:#ffffff;
+    --live:#e23b3b; --shadow:0 10px 26px rgba(16,26,40,.10); --win-bg:rgba(10,108,255,.10); --win-ink:#0a6cff; --lose-bg:rgba(226,59,59,.10); --lose-ink:#e23b3b; --live-bg:rgba(226,59,59,.10); --hover:rgba(10,108,255,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:18px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+  .brand .dot{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+  nav.tabs{display:flex;gap:6px;margin-left:8px}
+  nav.tabs a{padding:7px 12px;border-radius:999px;font-size:14px;color:var(--muted)}
+  nav.tabs a[aria-current="page"]{background:var(--surface-2);color:var(--text);font-weight:600}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .theme-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .theme-btn:hover{border-color:var(--accent)}
+  .theme-btn .ico{font-size:14px;line-height:1}
+  .hero{padding:30px 0 6px}
+  .hero-top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  h1{font-size:30px;line-height:1.2;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .daypick{display:flex;gap:8px;margin-left:auto;overflow-x:auto;padding-bottom:2px}
+  .daypick button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:8px 13px;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .daypick button[data-active="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 18px;box-shadow:var(--shadow)}
+  .card .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+  .pill.live{background:var(--live-bg);color:var(--live)}
+  .pill.live .blip{width:6px;height:6px;border-radius:50%;background:var(--live);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .team{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .team .name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;min-width:0}
+  .crest{width:30px;height:30px;border-radius:9px;flex:0 0 30px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--surface-2);color:var(--text)}
+  .score{font-size:26px;font-weight:800;font-variant-numeric:var(--tabnum);letter-spacing:-.02em;text-align:right;min-width:34px}
+  .score .win{color:var(--accent)}
+  .card .foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+  .bar{height:5px;border-radius:99px;background:var(--surface-2);overflow:hidden;flex:1;margin:0 10px}
+  .bar > i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .cols{display:grid;grid-template-columns:1.35fr .95fr;gap:16px;margin:16px 0 0}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .panel h2{font-size:14px;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;letter-spacing:.02em}
+  .panel h2 span{color:var(--muted);font-weight:500;font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:10px 18px}
+  thead th.num,tbody td.num{text-align:right;font-variant-numeric:var(--tabnum)}
+  tbody td{padding:11px 18px;border-top:1px solid var(--line)}
+  tbody tr:hover{background:var(--hover)}
+  tbody td.rank{color:var(--muted);font-variant-numeric:var(--tabnum);width:34px}
+  .form{display:flex;gap:4px;justify-content:flex-end}
+  .form i{width:18px;height:18px;border-radius:5px;font-style:normal;font-size:10px;display:grid;place-items:center;font-weight:800;background:var(--surface-2);color:var(--muted)}
+  .form i.w{background:var(--win-bg);color:var(--win-ink)}
+  .form i.l{background:var(--lose-bg);color:var(--lose-ink)}
+  ul.fixtures{list-style:none;margin:0;padding:6px 0}
+  ul.fixtures li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);font-size:13.5px}
+  ul.fixtures li:first-child{border-top:0}
+  ul.fixtures .t{color:var(--muted);font-variant-numeric:var(--tabnum);font-size:12.5px}
+  ul.fixtures .m{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  ul.fixtures .s{font-variant-numeric:var(--tabnum);font-weight:700}
+  ul.fixtures .s.up{color:var(--accent)}
+  .strip{margin:16px 0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .kpi .k{font-size:12px;color:var(--muted)}
+  .kpi .v{font-size:24px;font-weight:800;font-variant-numeric:var(--tabnum);margin-top:4px;letter-spacing:-.01em}
+  .kpi .d{font-size:12px;color:var(--accent);margin-top:2px;font-weight:600}
+  footer.foot{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--muted);font-size:12.5px}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  @media (max-width:960px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+    .strip{grid-template-columns:repeat(2,1fr)}
+    nav.tabs{display:none}
+    h1{font-size:24px}
+  }
+  @media (max-width:620px){
+    thead th:last-child,tbody td:last-child{display:none}
+    thead th{white-space:nowrap;font-size:11px}
+    tbody td{white-space:nowrap}
+    .team .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    ul.fixtures .t{white-space:nowrap}
+    .wrap{padding:0 14px}
+    .grid{grid-template-columns:1fr;gap:12px}
+    .strip{grid-template-columns:repeat(2,1fr);gap:12px}
+    .hero{padding:20px 0 2px}
+    h1{font-size:21px}
+    .daypick{margin-left:0;width:100%}
+    .score{font-size:23px}
+    thead th,tbody td{padding-left:14px;padding-right:14px}
+    .theme-btn span.label{display:none}
+    .top-in{height:58px}
+    ul.fixtures li{grid-template-columns:44px 1fr auto;padding:11px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="dot"></span>赛事中心</div>
+    <nav class="tabs">
+      <a href="#" aria-current="page">比分</a>
+      <a href="#">赛程</a>
+      <a href="#">积分榜</a>
+      <a href="#">球队</a>
+    </nav>
+    <div class="top-right">
+      <button class="theme-btn" id="themeBtn" type="button">
+        <span class="ico" id="themeIco">◐</span><span class="label" id="themeLabel">曜石暗黑</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>今日赛事 · 6 场进行中</h1>
+        <p class="sub">CBA 常规赛第 12 轮 · 数据每 20 秒刷新</p>
+      </div>
+      <div class="daypick" id="daypick">
+        <button type="button">26 周三</button>
+        <button type="button">27 周四</button>
+        <button type="button" data-active="true">28 周五</button>
+        <button type="button">29 周六</button>
+        <button type="button">30 周日</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="meta"><span class="pill live"><span class="blip"></span>LIVE</span> 第三节 07:12</div>
+        <div class="team"><div class="name"><span class="crest">辽</span>辽宁本钢</div><div class="score">78</div></div>
+        <div class="team"><div class="name"><span class="crest">粤</span>广东宏远</div><div class="score">74</div></div>
+        <div class="foot"><span>命中率 48%</span><span class="bar"><i style="width:48%"></i></span><span>44%</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta"><span class="pill live"><span class="blip"></span>LIVE</span> 第二节 02:40</div>
+        <div class="team"><div class="name"><span class="crest">浙</span>浙江稠州</div><div class="score">41</div></div>
+        <div class="team"><div class="name"><span class="crest">新</span>新疆伊力特</div><div class="score">46</div></div>
+        <div class="foot"><span>命中率 39%</span><span class="bar"><i style="width:39%"></i></span><span>52%</span></div>
+      </article>
+
+      <article class="card">
+        <div class="meta"><span class="pill">已结束</span> 27 日 19:35</div>
+        <div class="team"><div class="name"><span class="crest">京</span>北京首钢</div><div class="score"><span class="win">102</span></div></div>
+        <div class="team"><div class="name"><span class="crest">沪</span>上海久事</div><div class="score">95</div></div>
+        <div class="foot"><span>命中率 51%</span><span class="bar"><i style="width:51%"></i></span><span>46%</span></div>
+      </article>
+    </div>
+
+    <div class="cols">
+      <section class="panel">
+        <h2>积分榜 <span>前 6 · 胜率排序</span></h2>
+        <table>
+          <thead>
+            <tr><th class="rank">#</th><th>球队</th><th class="num">胜/负</th><th class="num">胜率</th><th>近 5 场</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank">1</td><td>辽宁本钢</td><td class="num">10/2</td><td class="num">83.3%</td><td><span class="form"><i class="w">W</i><i class="w">W</i><i class="l">L</i><i class="w">W</i><i class="w">W</i></span></td></tr>
+            <tr><td class="rank">2</td><td>新疆伊力特</td><td class="num">9/3</td><td class="num">75.0%</td><td><span class="form"><i class="w">W</i><i class="l">L</i><i class="w">W</i><i class="w">W</i><i class="l">L</i></span></td></tr>
+            <tr><td class="rank">3</td><td>广东宏远</td><td class="num">9/3</td><td class="num">75.0%</td><td><span class="form"><i class="l">L</i><i class="w">W</i><i class="w">W</i><i class="w">W</i><i class="w">W</i></span></td></tr>
+            <tr><td class="rank">4</td><td>浙江稠州</td><td class="num">8/4</td><td class="num">66.7%</td><td><span class="form"><i class="w">W</i><i class="w">W</i><i class="l">L</i><i class="l">L</i><i class="w">W</i></span></td></tr>
+            <tr><td class="rank">5</td><td>北京首钢</td><td class="num">7/5</td><td class="num">58.3%</td><td><span class="form"><i class="w">W</i><i class="l">L</i><i class="w">W</i><i class="l">L</i><i class="w">W</i></span></td></tr>
+            <tr><td class="rank">6</td><td>上海久事</td><td class="num">6/6</td><td class="num">50.0%</td><td><span class="form"><i class="l">L</i><i class="w">W</i><i class="l">L</i><i class="w">W</i><i class="l">L</i></span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>赛程 <span>今天剩余</span></h2>
+        <ul class="fixtures">
+          <li><span class="t">19:35</span><span class="m">深圳马可波罗 vs 山西汾酒</span><span class="s">—</span></li>
+          <li><span class="t">19:35</span><span class="m">青岛国信 vs 江苏肯帝亚</span><span class="s">—</span></li>
+          <li><span class="t">20:00</span><span class="m">四川金荣 vs 福建浔兴</span><span class="s">—</span></li>
+          <li><span class="t">昨 19:35</span><span class="m">北京首钢 vs 上海久事</span><span class="s up">102–95</span></li>
+          <li><span class="t">昨 19:35</span><span class="m">南京同曦 vs 广州龙狮</span><span class="s">88–91</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="strip">
+      <div class="kpi"><div class="k">今日观赛人次</div><div class="v">128,460</div><div class="d">↑ 12.4% 环比</div></div>
+      <div class="kpi"><div class="k">场均得分</div><div class="v">96.3</div><div class="d">↑ 2.1</div></div>
+      <div class="kpi"><div class="k">三分命中</div><div class="v">31.8%</div><div class="d">↓ 0.6%</div></div>
+      <div class="kpi"><div class="k">加时场次</div><div class="v">2</div><div class="d">本轮</div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>赛事中心 · UI 样本（演示数据，非真实赛事结果）</span>
+    <span>响应式栅格 · 深浅双主题 · 等宽数字对齐</span>
+  </div>
+</footer>
+
+<script>
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var ico = document.getElementById('themeIco');
+  var label = document.getElementById('themeLabel');
+  function paint(){
+    var dark = root.getAttribute('data-theme') === 'obsidian';
+    ico.textContent = dark ? '◐' : '◑';
+    label.textContent = dark ? '曜石暗黑' : '纯净浅色';
+  }
+  btn.addEventListener('click', function(){
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'obsidian' ? 'paper' : 'obsidian');
+    paint();
+    if (hint && hint.parentNode) hint.style.opacity = '0';
+  });
+  var hint = document.createElement('div');
+  hint.textContent = '点右上角可切换 曜石暗黑 / 纯净浅色';
+  hint.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:40;background:#c8ff3d;color:#101400;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .3s';
+  document.body.appendChild(hint);
+  setTimeout(function(){ if(hint.parentNode) hint.style.opacity='0'; }, 4200);
+  var pick = document.getElementById('daypick');
+  pick.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    Array.prototype.forEach.call(pick.querySelectorAll('button'), function(x){ x.removeAttribute('data-active'); });
+    b.setAttribute('data-active','true');
+  });
+  paint();
+</script>
+</body>
+</html>
+
+
